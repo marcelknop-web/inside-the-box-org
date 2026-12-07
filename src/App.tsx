@@ -44,6 +44,7 @@ const AssistantZero = lazy(() => import("./pages/AssistantZero"));
 const AssistantZeroOnepager = lazy(() => import("./pages/AssistantZeroOnepager"));
 const RiskQuiz = lazy(() => import("./pages/RiskQuiz"));
 const SeaShieldTracker = lazy(() => import("./pages/SeaShieldTracker"));
+const RsDivingTracker = lazy(() => import("./pages/RsDivingTracker"));
 
 const queryClient = new QueryClient();
 
@@ -85,6 +86,7 @@ const App = () => (
               <Route path="/risk-life" element={<Suspense fallback={<RouteSkeleton />}><RiskQuiz /></Suspense>} />
               <Route path="/moon-crash" element={<Suspense fallback={<RouteSkeleton />}><MoonCrash /></Suspense>} />
               <Route path="/sea-shield" element={<Suspense fallback={<RouteSkeleton />}><SeaShieldTracker /></Suspense>} />
+              <Route path="/rs-diving" element={<Suspense fallback={<RouteSkeleton />}><RsDivingTracker /></Suspense>} />
 
               {/* Catch-all: every Journey service id (nis2-dora, virtual-ciso, …) renders ChatView */}
               <Route path="/:serviceId" element={<ChatView />} />
