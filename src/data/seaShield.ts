@@ -6,7 +6,7 @@ export interface Phase {
 }
 const sponsor = 'CISO Platform Security Lead Maritime';
 const results = (items: [string, string][]) => items.map(([name, format]) => ({ name, format }));
-export const PROJECT = { name: 'Sea-Shield', start: '2027-02-01', end: '2027-08-06', weeks: 27, source: 'DRYNET Proposal · November 2026 · v0.142' };
+export const PROJECT = { name: 'Sea-Shield', start: '2027-02-01', end: '2027-08-06', weeks: 27, source: 'DRYNET Proposal v0.14 · Pitch 9 Dec 2026 v0.13' };
 export const phases: Phase[] = [
   { id: 1, start: '2027-02-01', end: '2027-03-12', days: 40, group: 0,
     title: { de: 'Systeme entdecken', en: 'Vessel discovery', fr: 'Découverte des systèmes' }, approvers: ['Fleet IT', 'Fleet Management', sponsor],
@@ -66,14 +66,22 @@ export function readState(raw: string | null): TrackerState {
 }
 export const STORAGE_KEY = 'sea-shield-demo-v1';
 export const workshops = [
-  { phase: 1, period: 'Feb', name: 'Kick-off', location: 'Hamburg' },
-  { phase: 1, period: 'Feb / Mar', name: 'IT & OT vessel visits', location: 'On board · 2 × ≤5 days' },
-  { phase: 2, period: 'Mar', name: 'As-Is validation', location: 'Hamburg / remote' },
-  { phase: 3, period: 'Mar', name: 'Asset register review', location: 'Remote' },
-  { phase: 4, period: 'May', name: 'Risk validation', location: 'Remote' },
+  { phase: 1, period: 'Feb', name: 'Kick-off · requests, templates, method statement (week 1)', location: 'Hamburg' },
+  { phase: 1, period: 'Feb', name: 'Approvals before boarding: method statement, tool list, Cydome sensor, OEM consent', location: 'Fleet IT · Fleet Management' },
+  { phase: 1, period: 'Feb / Mar', name: 'IT vessel visit · ≤5 days', location: 'On board · with Fleet IT' },
+  { phase: 1, period: 'Feb / Mar', name: 'OT vessel visit · ≤5 days', location: 'On board · with Fleet Management' },
+  { phase: 2, period: 'Mar', name: 'As-Is validation', location: 'Fleet IT · Fleet Management' },
+  { phase: 3, period: 'Mar / Apr', name: 'Asset register review with vessel representative', location: 'Remote' },
+  { phase: 4, period: 'Apr / May', name: 'Risk validation · class view (ABS)', location: 'Remote' },
   { phase: 5, period: 'May', name: '2 design workshops', location: 'Hamburg' },
-  { phase: 6, period: 'Jun', name: '2 mitigation workshops', location: 'Hamburg' },
+  { phase: 6, period: 'Jun', name: '2 mitigation workshops', location: 'Hamburg · Fleet IT network team' },
   { phase: 7, period: 'Jun / Jul', name: 'Simulation · 3 days', location: 'Hamburg · ≤15 participants' },
   { phase: 8, period: 'Jul', name: 'IR training · 1 day', location: 'Hamburg' },
   { phase: 9, period: 'Aug', name: 'Closure', location: 'Hamburg' },
+];
+export const governance = [
+  { rhythm: 'Weekly', item: 'Jour fixe with client project lead · written status, risk log update' },
+  { rhythm: 'Monthly', item: 'Steering with CISO Platform Security Lead Maritime' },
+  { rhythm: 'Per stage', item: 'Review and sign-off within 5 working days' },
+  { rhythm: 'Escalation', item: 'On board immediately · project 2 WD · steering 5 WD' },
 ];
